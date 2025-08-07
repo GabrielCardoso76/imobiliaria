@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Imobiliária Noir - Início</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="main-header">
+      <div class="header-content">
+        <h1>Imobiliária Noir</h1>
+        <p>Encontrando a arquitetura dos seus sonhos.</p>
+      </div>
+      <button id="hamburger-btn" class="hamburger-btn">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </header>
+
+    <!-- Menu Lateral (Sidenav) -->
+    <nav id="sidenav" class="sidenav">
+      <a href="javascript:void(0)" class="close-btn" id="close-nav-btn"
+        >&times;</a
+      >
+      <div id="user-panel">
+        <!-- Conteúdo do usuário (Login ou Olá, Nome) será inserido aqui -->
+      </div>
+    </nav>
+
+    <section class="controls-container">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Pesquisar por título ou endereço..."
+      />
+      <button id="add-property-btn" class="hidden">
+        Cadastrar Novo Imóvel
+      </button>
+    </section>
+
+    <main class="properties-container">
+      <div class="properties-grid" id="properties-grid">
+        <!-- Os cartões de imóveis serão inseridos aqui pelo JavaScript -->
+      </div>
+    </main>
+
+    <!-- Modal de Login -->
+    <div class="modal-overlay" id="login-modal">
+      <div class="modal-content">
+        <button class="modal-close" id="login-modal-close-btn">&times;</button>
+        <h2>Entrar na sua Conta</h2>
+        <form id="login-form">
+          <input
+            type="text"
+            id="username-input"
+            placeholder="Digite seu nome"
+            required
+          />
+          <button type="submit">Entrar</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal para Cadastro de Imóvel -->
+    <div class="modal-overlay" id="add-property-modal">
+      <div class="modal-content">
+        <button class="modal-close" id="add-modal-close-btn">&times;</button>
+        <h2>Cadastrar Novo Imóvel</h2>
+        <form id="add-property-form">
+          <input
+            type="text"
+            name="title"
+            placeholder="Título do Imóvel"
+            required
+          />
+          <input type="text" name="address" placeholder="Endereço" required />
+          <input
+            type="text"
+            name="price"
+            placeholder="Preço (ex: R$ 1.200.000)"
+            required
+          />
+          <input type="number" name="area" placeholder="Área (m²)" required />
+          <input type="number" name="bedrooms" placeholder="Quartos" required />
+          <input
+            type="number"
+            name="bathrooms"
+            placeholder="Banheiros"
+            required
+          />
+          <textarea
+            name="description"
+            placeholder="Descrição do Imóvel"
+            rows="4"
+            required
+          ></textarea>
+          <input
+            type="text"
+            name="mainImage"
+            placeholder="URL da Imagem Principal"
+            required
+          />
+          <input
+            type="text"
+            name="gallery"
+            placeholder="URLs da Galeria (separadas por vírgula)"
+          />
+          <button type="submit">Salvar Imóvel</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal de Confirmação para Exclusão -->
+    <div class="modal-overlay" id="confirm-delete-modal">
+      <div class="modal-content">
+        <h3>Confirmar Exclusão</h3>
+        <p>
+          Você tem certeza que deseja excluir este imóvel? Esta ação não pode
+          ser desfeita.
+        </p>
+        <div class="confirm-buttons">
+          <button id="cancel-delete-btn" class="btn-secondary">Cancelar</button>
+          <button id="confirm-delete-btn" class="btn-danger">Excluir</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
